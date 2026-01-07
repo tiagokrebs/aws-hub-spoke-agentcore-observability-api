@@ -80,7 +80,12 @@ Simple
 uv run python get_metrics.py
 ```
 
-Hub get Runtime/Agent Metrics from Spoke
+Hub get Runtime/Agent Metrics from Spoke using ARN
 ```
 uv run python get_metrics_from_spoke.py
+```
+
+Hub get Runtime/Agent Metrics from Spoke using Agent name (Resolves the ARN then get the Metric data)
+```
+uv run python get_metrics_from_spoke_by_agent_name.py
 ```
