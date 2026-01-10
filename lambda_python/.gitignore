@@ -1,0 +1,12 @@
+# Lambda deployment artifacts
+function.zip
+response.json
+
+# Generated IAM policy files (contain account IDs)
+hub-lambda-trust.json
+hub-assume-spoke.json
+spoke-trust.json
+spoke-metrics-policy.json
+
+# Environment variables
+.env

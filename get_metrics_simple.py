@@ -1,12 +1,18 @@
 import boto3
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 # CloudWatch client in the same region as your AgentCore runtime
 cloudwatch = boto3.client("cloudwatch", region_name="us-west-2")
 
+# Last 7 days
+end_time = datetime.now(timezone.utc)
+start_time = end_time - timedelta(days=7)
+
+print(f"Querying metrics from {start_time.isoformat()} to {end_time.isoformat()}")
+
 response = cloudwatch.get_metric_data(
-    StartTime=datetime.fromisoformat("2026-01-06T13:15:00+00:00"),
-    EndTime=datetime.fromisoformat("2026-01-08T13:30:00+00:00"),
+    StartTime=start_time,
+    EndTime=end_time,
     MetricDataQueries=[
         {
             "Id": "invocations",

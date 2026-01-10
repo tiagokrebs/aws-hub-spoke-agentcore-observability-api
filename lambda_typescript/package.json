@@ -1,0 +1,21 @@
+{
+  "name": "hub-agent-metrics-lambda-ts",
+  "version": "1.0.0",
+  "description": "TypeScript Lambda for cross-account Bedrock AgentCore metrics",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "package": "npm run build && cd dist && zip -r ../function.zip .",
+    "clean": "rm -rf dist function.zip"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sts": "^3.699.0",
+    "@aws-sdk/client-cloudwatch": "^3.699.0",
+    "@aws-sdk/client-bedrock-agentcore-control": "^3.699.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.145",
+    "@types/node": "^20.17.10",
+    "typescript": "^5.7.2"
+  }
+}

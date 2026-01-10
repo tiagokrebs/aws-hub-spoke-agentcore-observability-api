@@ -3,7 +3,7 @@ import boto3
 import json
 import os
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from botocore.exceptions import ClientError
 from dotenv import load_dotenv
 
@@ -20,10 +20,6 @@ REGION = os.environ.get("REGION", "us-west-2")
 # AgentCore runtime identifiers (what you provide)
 AGENT_RUNTIME_NAME = os.environ.get("AGENT_RUNTIME_NAME", "my_agent_with_gateway")
 ENDPOINT_NAME = os.environ.get("ENDPOINT_NAME", "DEFAULT")  # maps to Name dimension
-
-# Metric window
-START_TIME_ISO = os.environ.get("START_TIME", "2026-01-06T13:15:00+00:00")
-END_TIME_ISO = os.environ.get("END_TIME", "2026-01-08T13:30:00+00:00")
 
 
 def assume_spoke_session() -> boto3.Session:
@@ -96,8 +92,9 @@ def get_invocations_metric(
     """
     cw = spoke_session.client("cloudwatch", region_name=REGION)
 
-    start_time = datetime.fromisoformat(START_TIME_ISO)
-    end_time = datetime.fromisoformat(END_TIME_ISO)
+    # Last 24 hours
+    end_time = datetime.now(timezone.utc)
+    start_time = end_time - timedelta(hours=24)
 
     name_dim = f"{agent_runtime_name}::{endpoint_name}"
 

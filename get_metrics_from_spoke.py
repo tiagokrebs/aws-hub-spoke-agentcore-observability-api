@@ -3,7 +3,7 @@ import boto3
 import json
 import time
 import os
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from botocore.exceptions import ClientError
 from dotenv import load_dotenv
 
@@ -66,9 +66,9 @@ def main():
 
     cloudwatch = spoke_session.client("cloudwatch", region_name=REGION)
 
-    # Same window as your CLI example
-    start_time = datetime.fromisoformat("2026-01-06T13:15:00+00:00")
-    end_time = datetime.fromisoformat("2026-01-08T13:30:00+00:00")
+    # Last 24 hours
+    end_time = datetime.now(timezone.utc)
+    start_time = end_time - timedelta(hours=24)
 
     try:
         response = cloudwatch.get_metric_data(

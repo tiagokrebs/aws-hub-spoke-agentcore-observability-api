@@ -1,0 +1,8 @@
+node_modules/
+dist/
+function.zip
+response.json
+hub-lambda-trust.json
+hub-assume-spoke.json
+spoke-trust.json
+spoke-metrics-policy.json
