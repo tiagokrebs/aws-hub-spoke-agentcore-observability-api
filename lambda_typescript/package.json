@@ -6,16 +6,19 @@
   "scripts": {
     "build": "tsc",
     "package": "npm run build && cd dist && zip -r ../function.zip .",
-    "clean": "rm -rf dist function.zip"
+    "clean": "rm -rf dist function.zip",
+    "local": "tsx --env-file=.env invoke_local.ts"
   },
   "dependencies": {
     "@aws-sdk/client-sts": "^3.699.0",
     "@aws-sdk/client-cloudwatch": "^3.699.0",
-    "@aws-sdk/client-bedrock-agentcore-control": "^3.699.0"
+    "@aws-sdk/client-bedrock-agentcore-control": "^3.699.0",
+    "dotenv": "^16.4.7"
   },
   "devDependencies": {
     "@types/aws-lambda": "^8.10.145",
     "@types/node": "^20.17.10",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "tsx": "^4.19.2"
   }
 }
