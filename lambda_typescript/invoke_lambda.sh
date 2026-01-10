@@ -17,13 +17,24 @@ fi
 
 LAMBDA_NAME="HubAgentMetricsLambdaTS"
 OUTPUT_FILE="response.json"
+AGENT_RUNTIME_NAME="${AGENT_RUNTIME_NAME:-my_agent_with_gateway}"
+ENDPOINT_NAME="${ENDPOINT_NAME:-DEFAULT}"
 
 echo "Invoking Lambda ${LAMBDA_NAME} in region ${REGION} using profile ${HUB_PROFILE}"
+echo "Agent Runtime: ${AGENT_RUNTIME_NAME}, Endpoint: ${ENDPOINT_NAME}"
 echo
+
+PAYLOAD=$(cat <<EOF
+{
+  "agentRuntimeName": "${AGENT_RUNTIME_NAME}",
+  "endpointName": "${ENDPOINT_NAME}"
+}
+EOF
+)
 
 aws lambda invoke \
   --function-name "${LAMBDA_NAME}" \
-  --payload '{}' \
+  --payload "${PAYLOAD}" \
   --cli-binary-format raw-in-base64-out \
   --profile "${HUB_PROFILE}" \
   --region "${REGION}" \

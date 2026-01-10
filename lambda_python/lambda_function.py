@@ -69,12 +69,12 @@ def get_runtime_arn_by_name(spoke_session: boto3.Session, runtime_name: str) -> 
     raise RuntimeError(f"Runtime with name '{runtime_name}' not found")
 
 
-def get_invocations_metric(spoke_session: boto3.Session, runtime_arn: str):
+def get_invocations_metric(spoke_session: boto3.Session, runtime_arn: str, agent_runtime_name: str, endpoint_name: str):
     cw = spoke_session.client("cloudwatch", region_name=REGION)
 
     start_time = datetime.fromisoformat(START_TIME_ISO)
     end_time = datetime.fromisoformat(END_TIME_ISO)
-    name_dim = f"{AGENT_RUNTIME_NAME}::{ENDPOINT_NAME}"
+    name_dim = f"{agent_runtime_name}::{endpoint_name}"
 
     print(
         f"\nQuerying Invocations metric for runtime ARN:\n"
@@ -126,9 +126,13 @@ def get_invocations_metric(spoke_session: boto3.Session, runtime_arn: str):
 
 
 def lambda_handler(event, context):
+    # Allow runtime name override from event payload
+    agent_runtime_name = event.get("agentRuntimeName", AGENT_RUNTIME_NAME)
+    endpoint_name = event.get("endpointName", ENDPOINT_NAME)
+
     spoke_session = assume_spoke_session()
-    runtime_arn = get_runtime_arn_by_name(spoke_session, AGENT_RUNTIME_NAME)
-    series = get_invocations_metric(spoke_session, runtime_arn)
+    runtime_arn = get_runtime_arn_by_name(spoke_session, agent_runtime_name)
+    series = get_invocations_metric(spoke_session, runtime_arn, agent_runtime_name, endpoint_name)
     return {
         "statusCode": 200,
         "body": json.dumps({"invocations": series}, default=str),

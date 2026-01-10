@@ -96,7 +96,9 @@ async function getRuntimeArnByName(
 
 async function getInvocationsMetric(
   credentials: SpokeCredentials,
-  runtimeArn: string
+  runtimeArn: string,
+  agentRuntimeName: string,
+  endpointName: string
 ): Promise<Array<{ timestamp: string; value: number }>> {
   const cwClient = new CloudWatchClient({
     region: REGION,
@@ -105,7 +107,7 @@ async function getInvocationsMetric(
 
   const startTime = new Date(START_TIME_ISO);
   const endTime = new Date(END_TIME_ISO);
-  const nameDim = `${AGENT_RUNTIME_NAME}::${ENDPOINT_NAME}`;
+  const nameDim = `${agentRuntimeName}::${endpointName}`;
 
   console.log(
     `\nQuerying Invocations metric for runtime ARN:\n  ${runtimeArn}\n` +
@@ -168,9 +170,13 @@ async function getInvocationsMetric(
 }
 
 export async function handler(event: any, context: Context) {
+  // Allow runtime name override from event payload
+  const agentRuntimeName = event.agentRuntimeName || AGENT_RUNTIME_NAME;
+  const endpointName = event.endpointName || ENDPOINT_NAME;
+
   const credentials = await assumeSpokeRole();
-  const runtimeArn = await getRuntimeArnByName(credentials, AGENT_RUNTIME_NAME);
-  const series = await getInvocationsMetric(credentials, runtimeArn);
+  const runtimeArn = await getRuntimeArnByName(credentials, agentRuntimeName);
+  const series = await getInvocationsMetric(credentials, runtimeArn, agentRuntimeName, endpointName);
 
   return {
     statusCode: 200,
